@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسالة خاصة</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Tahoma,sans-serif;
+    background:linear-gradient(135deg,#ffb6c1,#ffcce0);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    text-align:center;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    width:350px;
+}
+
+.lock{
+    font-size:80px;
+}
+
+input{
+    width:80%;
+    padding:12px;
+    margin:15px 0;
+    border:2px solid #ff8fb1;
+    border-radius:10px;
+    text-align:center;
+}
+
+button{
+    padding:12px 24px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#ff5c8a;
+    color:white;
+    font-size:16px;
+}
+
+#success,
+#letterSection{
+    display:none;
+}
+
+.envelope{
+    font-size:90px;
+    cursor:pointer;
+    margin:20px 0;
+}
+
+.letter{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    margin-top:20px;
+    line-height:2;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+    display:none;
+}
+
+.yes{
+    background:#ff4d88;
+}
+
+.no{
+    background:#888;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- القفل -->
+    <div class="card" id="lockSection">
+        <div class="lock">🔒</div>
+
+        <h2>أدخل تاريخ ميلادك</h2>
+        <p>بصيغة: 23.02.2006</p>
+
+        <input type="text" id="birthday">
+
+        <br>
+
+        <button onclick="checkDate()">فتح</button>
+
+        <p id="error"></p>
+    </div>
+
+    <!-- رسالة النجاح -->
+    <div class="card" id="success">
+        <h2>❤️ مرحباً يا جميلة ❤️</h2>
+
+        <p>
+            لقد وجدتِ المفتاح الصحيح،
+            وهناك شيء أردت أن أقوله لك منذ مدة...
+        </p>
+
+        <button onclick="showLetterSection()">Öffnen</button>
+    </div>
+
+    <!-- الظرف -->
+    <div class="card" id="letterSection">
+        <div class="envelope" onclick="openLetter()">
+            💌
+        </div>
+
+        <p>اضغطي على الظرف لفتح الرسالة</p>
+
+        <div class="letter" id="letter">
+
+            <h3>إليكِ هذه الكلمات ❤️</h3>
+
+            <p>
+            في عينيكِ يضيع الكلام،<br>
+            وكأن الليل استعار منهما النجوم.<br>
+            إذا نظرتُ إليهما هدأ قلبي،<br>
+            وكأن العالم أصبح أكثر جمالاً وسلاماً.<br>
+            ليستا مجرد عينين،<br>
+            بل حكاية أود أن أقرأها كل يوم.
+            </p>
+
+            <hr>
+
+            <h3>
+                هل تقبلين أن تعطيني فرصة
+                لمرحلة تعارف (Kennenlernphase)؟
+            </h3>
+
+            <br>
+
+            <button class="yes"
+            onclick="alert('❤️ أسعدتِ قلبي جداً ❤️')">
+            نعم ❤️
+            </button>
+
+            <button class="no"
+            onclick="alert('سأنتظر قرارك بكل احترام 🤍')">
+            أحتاج وقتاً 🤍
+            </button>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+function checkDate(){
+
+    let value =
+    document.getElementById("birthday").value.trim();
+
+    if(value === "28.05.2006"){
+        document.getElementById("lockSection").style.display="none";
+        document.getElementById("success").style.display="block";
+    }else{
+        document.getElementById("error").innerHTML =
+        "❌ التاريخ غير صحيح، حاولي مجدداً";
+    }
+}
+
+function showLetterSection(){
+    document.getElementById("success").style.display="none";
+    document.getElementById("letterSection").style.display="block";
+}
+
+function openLetter(){
+    document.getElementById("letter").style.display="block";
+}
+
+</script>
+
+</body>
+</html>																				
